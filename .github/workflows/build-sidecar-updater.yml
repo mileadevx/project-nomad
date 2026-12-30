@@ -16,7 +16,7 @@ on:
 jobs:
   check_authorization:
     name: Check authorization to publish new Docker image
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     outputs:
       isAuthorized: ${{ steps.check-auth.outputs.is_authorized }}
     steps:
@@ -27,7 +27,7 @@ jobs:
     name: Build sidecar-updater image
     needs: check_authorization
     if: needs.check_authorization.outputs.isAuthorized == 'true'
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: read
       packages: write
