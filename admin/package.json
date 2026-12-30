@@ -96,7 +96,7 @@
     "better-sqlite3": "12.6.2",
     "bullmq": "5.77.6",
     "cheerio": "1.2.0",
-    "compression": "1.8.1",
+    "compression": "1.8.2",
     "dockerode": "4.0.9",
     "edge.js": "6.4.0",
     "fast-xml-parser": "5.7.0",
